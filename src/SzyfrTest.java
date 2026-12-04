@@ -25,12 +25,32 @@ class SzyfrTest {
     }
 
     @Test
-    void testSzyfrujCezaremKluczWiekszyNizDlugosc() {
-        Assertions.assertEquals("def", Szyfr.szyfrujCezarem("abc", 29));
+    void testSzyfrujCezarem2KluczWiekszyNizDlugosc() {
+        Assertions.assertEquals("def", Szyfr.szyfrujCezarem2("abc", 29));
     }
 
     @Test
-    void testSzyfrujCezaremSpacja() {
-        Assertions.assertEquals("cd ef", Szyfr.szyfrujCezarem("ab cd", 2));
+    void testSzyfrujCezarem2Spacja() {
+        Assertions.assertEquals("cd ef", Szyfr.szyfrujCezarem2("ab cd", 2));
+    }
+
+    @Test
+    void testSzyfrujCezarem2Pusty() {
+        Assertions.assertEquals("", Szyfr.szyfrujCezarem2("", 234));
+    }
+
+    @Test
+    void testSzyfrujCezarem2Podstawowe() {
+        Assertions.assertEquals("def", Szyfr.szyfrujCezarem2("abc", 3));
+    }
+
+    @Test
+    void testSzyfrujCezarem2Zawijanie() {
+        Assertions.assertEquals("abc", Szyfr.szyfrujCezarem2("xyz", 3));
+    }
+
+    @Test
+    void testOdszyfrujCezarem2() {
+        Assertions.assertEquals("abc", Szyfr.szyfrujCezarem2("def", -3));
     }
 }
